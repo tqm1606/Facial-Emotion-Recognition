@@ -1,0 +1,37 @@
+# Cấu hình chung cho notebook huấn luyện và ứng dụng camera realtime.
+# Đường dẫn tương đối được tính từ thư mục gốc Facial Emotion Recognition/.
+
+camera:
+  # Địa chỉ camera điện thoại. IP thay đổi theo mạng -> sửa ở đây hoặc dùng --source.
+  #   Android (IP Webcam): http://<ip>:8080/video
+  #   iOS (DroidCam)     : http://<ip>:4747/video
+  # Mặc định dùng webcam laptop (0); ghi URL camera của bạn tại đây hoặc truyền --source.
+  source: '0'
+
+models:
+  cnn: weights/cnn.pt               # M1 trained checkpoint
+  transfer: weights/transfer.pt         # M2 trained checkpoint
+
+detector:
+  kind: mediapipe        # mediapipe (chính xác hơn) hoặc haar (không cần cài thêm)
+  min_confidence: 0.6    # ngưỡng chấp nhận bbox mặt của MediaPipe
+  max_width: 640         # giới hạn chiều rộng trước khi chạy detector và phân loại
+
+predict:
+  conf_threshold: 0.45   # thêm dấu "?" cạnh nhãn khi max probability thấp hơn ngưỡng
+  smooth_alpha: 0.6      # EMA: alpha gần 1 giữ dự đoán cũ nhiều hơn; 0 = dùng frame mới
+  tta: true              # TTA: trung bình softmax ảnh gốc và ảnh lật ngang
+
+# Dữ liệu tải tự động từ Kaggle bằng kagglehub (không cần tải tay).
+# Nếu slug sai/đổi, mở trang dataset trên Kaggle, copy phần "owner/ten-dataset" từ URL.
+# Có thể thêm  local_path: "D:/data/xxx"  nếu bạn đã có sẵn thư mục dữ liệu.
+datasets:
+  - name: ferplus
+    kaggle: "subhaditya/fer2013plus"
+  - name: rafdb
+    kaggle: "shuvoalok/raf-db-dataset"
+  - name: affectnet
+    kaggle: "fatihkgg/affectnet-yolo-format"
+    format: yolo           # nhãn nằm trong file .txt (YOLO), không phải tên thư mục
+    max_per_class: 6000    # giới hạn số mẫu AffectNet mỗi lớp trước khi chia dữ liệu
+

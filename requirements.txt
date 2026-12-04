@@ -1,0 +1,14 @@
+# Dùng Python 3.11 hoặc 3.12: mediapipe==0.10.14 không có bản cho Python 3.13 (sẽ tự rơi về Haar Cascade).
+# Cài PyTorch TRƯỚC theo hướng dẫn trên https://pytorch.org/get-started/locally/
+# (chọn Windows + Pip + CUDA để dùng GPU), rồi mới cài file này.
+numpy<2
+opencv-contrib-python
+mediapipe==0.10.14
+scikit-learn
+pandas
+matplotlib
+pyyaml
+tqdm
+kagglehub
+ipykernel
+notebook

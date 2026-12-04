@@ -1,0 +1,45 @@
+{
+  "counts": {
+    "affectnet_train": 17853,
+    "affectnet_val": 2231,
+    "affectnet_test": 2232,
+    "ferplus_train": 28215,
+    "ferplus_val": 3526,
+    "ferplus_test": 3528,
+    "rafdb_train": 12271,
+    "rafdb_val": 1535,
+    "rafdb_test": 1533
+  },
+  "comparison": [
+    {
+      "Mô hình": "M1 CNN",
+      "Accuracy": 0.699,
+      "Macro F1": 0.6634,
+      "Số tham số": 1764519,
+      "FPS (CPU, 1 mặt)": 391.6
+    },
+    {
+      "Mô hình": "M2 MobileNetV2",
+      "Accuracy": 0.7647,
+      "Macro F1": 0.7278,
+      "Số tham số": 2232839,
+      "FPS (CPU, 1 mặt)": 90.9
+    }
+  ],
+  "acc_by_source": {
+    "M1": {
+      "affectnet": 0.650089605734767,
+      "ferplus": 0.7020975056689343,
+      "rafdb": 0.7632093933463796
+    },
+    "M2": {
+      "affectnet": 0.6971326164874552,
+      "ferplus": 0.7947845804988662,
+      "rafdb": 0.7938682322243966
+    }
+  },
+  "best_val_f1": {
+    "M1": 0.6682315295381097,
+    "M2": 0.727890217948349
+  }
+}
